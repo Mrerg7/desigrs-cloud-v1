@@ -38,15 +38,21 @@ export default {
 
     const response = await env.ASSETS.fetch(request);
 
-    // Public pages should never 403 crawlers; treat forbidden static misses as not found.
+    const headers = new Headers(response.headers);
+    headers.set('Link', `<${canonical.href}>; rel="canonical"`);
+
     if (response.status === 403 && (request.method === 'GET' || request.method === 'HEAD')) {
       return new Response(response.body, {
         status: 404,
         statusText: 'Not Found',
-        headers: response.headers,
+        headers,
       });
     }
 
-    return response;
+    return new Response(response.body, {
+      status: response.status,
+      statusText: response.statusText,
+      headers,
+    });
   },
 };

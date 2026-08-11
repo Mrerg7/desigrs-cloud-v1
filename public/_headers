@@ -4,9 +4,6 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/
-  Link: <https://desigrs.cloud/>; rel="canonical"
-
 /404.html
   X-Robots-Tag: noindex
 

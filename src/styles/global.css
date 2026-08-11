@@ -40,8 +40,26 @@
   }
 
   a,
-  button {
+  button,
+  [role="button"],
+  input:not([type="hidden"]),
+  select,
+  textarea {
     touch-action: manipulation;
+  }
+
+  a:not([class*="btn"]):not([class*="block"]):not([class*="flex"]) {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  @media (max-width: 639px) {
+    body {
+      font-size: 1rem;
+      -webkit-hyphens: auto;
+      hyphens: auto;
+    }
   }
 
   ::selection {
