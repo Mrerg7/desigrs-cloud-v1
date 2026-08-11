@@ -25,7 +25,7 @@ const { items } = Astro.props;
       {items.map((item) => (
         <div class="border-l-2 border-[var(--color-accent)] pl-5">
           <h3 class="font-display text-lg tracking-tight text-[var(--color-ink)]">{item.title}</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[var(--color-ink-soft)]/75">{item.body}</p>
+          <p class="mt-2 text-base leading-relaxed text-[var(--color-ink-soft)]/75">{item.body}</p>
         </div>
       ))}
     </div>

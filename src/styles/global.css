@@ -19,14 +19,29 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.6;
     color: var(--color-ink);
     background-color: var(--color-paper);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  img,
+  svg,
+  video {
+    max-width: 100%;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
   }
 
   ::selection {
@@ -121,12 +136,13 @@
     align-items: center;
     justify-content: center;
     gap: 0.65rem;
+    min-height: 48px;
     padding: 0.95rem 1.65rem;
     border-radius: 9999px;
     background: var(--color-accent);
     color: white;
     font-weight: 700;
-    font-size: 0.95rem;
+    font-size: 1rem;
     letter-spacing: -0.01em;
     transition: background 180ms ease, transform 180ms ease;
   }
@@ -144,12 +160,13 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    min-height: 48px;
     padding: 0.95rem 1.45rem;
     border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     color: white;
     font-weight: 600;
-    font-size: 0.95rem;
+    font-size: 1rem;
     transition: background 180ms ease, border-color 180ms ease;
   }
 
