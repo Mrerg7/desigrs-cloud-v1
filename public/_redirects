@@ -1,2 +1,2 @@
-/index.html https://desigrs.cloud/ 301
-/sitemap.xml https://desigrs.cloud/sitemap-index.xml 301
+# Host/path aliases are handled in src/worker.ts as single-hop 301s.
+# Do not redirect /sitemap.xml — it must return 200 for Search Console.

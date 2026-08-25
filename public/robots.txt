@@ -13,4 +13,4 @@ Allow: /
 User-agent: AdsBot-Google
 Allow: /
 
-Sitemap: https://desigrs.cloud/sitemap-index.xml
+Sitemap: https://desigrs.cloud/sitemap.xml
