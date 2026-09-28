@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import { SITE } from '../../../config/site';
+
+const title = `Premium Domain Valuation Guide | ${SITE.brand}`;
+const description =
+  'Learn how to value premium brandable domains using comps, search demand, brand fit, and TLD scarcity — with a focus on design and .cloud names.';
+---
+
+<BaseLayout title={title} description={description} type="article" publishedTime="2026-09-21" modifiedTime="2026-09-28">
+  <Nav variant="solid" />
+  <main id="main" class="px-5 pb-20 pt-10 sm:px-6">
+    <article class="prose-page mx-auto max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Valuation</p>
+      <h1 class="section-title mt-3 text-[var(--color-ink)]">Premium domain valuation guide for brandable names</h1>
+      <p class="mt-4 font-serif text-lg text-[var(--color-ink-soft)]/80">
+        Buyers overpay when they chase vanity and underpay when they ignore category fit. Use this framework before you bid on names like desigrs.cloud.
+      </p>
+
+      <h2>1. Start with comparable sales</h2>
+      <p>
+        Look for recent sales in the same TLD and vertical. Design, SaaS, and infrastructure brandables often trade differently than pure geo or dictionary names. Adjust for length, pronunciation, and trademark risk.
+      </p>
+
+      <h2>2. Score brand fit, not just SEO</h2>
+      <p>
+        Exact keyword matches help discovery, but investors pay premiums for names that can carry a product category. “Designers + cloud” is both searchable and brandable — a rare pairing.
+      </p>
+
+      <h2>3. Factor TLD scarcity</h2>
+      <p>
+        .cloud inventory is thinner than .com. That scarcity supports stronger floor prices for clean, professional strings aimed at platforms and enterprises.
+      </p>
+
+      <h2>4. Model transfer friction</h2>
+      <p>
+        Escrow fees, registrar push time, and DNS migration all affect true acquisition cost. A clean seller process (like this listing) reduces soft costs.
+      </p>
+
+      <p class="mt-10">
+        Ready to acquire? <a class="font-semibold text-[var(--color-accent)]" href="/#offer">Buy desigrs.cloud</a> or
+        <a class="font-semibold text-[var(--color-accent)]" href="/portfolio/">browse the portfolio</a>.
+      </p>
+    </article>
+  </main>
+  <Footer disclaimer={SITE.description} />
+</BaseLayout>

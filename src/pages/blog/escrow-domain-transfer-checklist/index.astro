@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import { SITE } from '../../../config/site';
+
+const title = `Escrow Domain Transfer Checklist | ${SITE.brand}`;
+const description =
+  'Step-by-step escrow checklist for buying a premium domain: account setup, payment, registrar push, DNS cutover, and verification.';
+---
+
+<BaseLayout title={title} description={description} type="article" publishedTime="2026-09-07" modifiedTime="2026-09-28">
+  <Nav variant="solid" />
+  <main id="main" class="px-5 pb-20 pt-10 sm:px-6">
+    <article class="prose-page mx-auto max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Transfers</p>
+      <h1 class="section-title mt-3 text-[var(--color-ink)]">Escrow domain transfer checklist for first-time buyers</h1>
+      <p class="mt-4 font-serif text-lg text-[var(--color-ink-soft)]/80">
+        Use this checklist to keep funds protected and ownership unambiguous.
+      </p>
+
+      <h2>Before you pay</h2>
+      <ul>
+        <li>Confirm the exact domain string and current registrar</li>
+        <li>Agree on Escrow.com (or equivalent) as the escrow venue</li>
+        <li>Verify seller contact and transfer timeline in writing</li>
+        <li>Prepare your destination registrar account</li>
+      </ul>
+
+      <h2>During escrow</h2>
+      <ul>
+        <li>Fund escrow only after terms are locked</li>
+        <li>Seller initiates push/transfer to your account</li>
+        <li>You accept the domain at the destination registrar</li>
+        <li>Confirm WHOIS / registrar control before releasing funds</li>
+      </ul>
+
+      <h2>After transfer</h2>
+      <ul>
+        <li>Update nameservers and TLS certificates</li>
+        <li>Enable registry lock / 2FA</li>
+        <li>Archive escrow receipts and transfer emails</li>
+      </ul>
+
+      <p class="mt-10">
+        Start an escrow-ready purchase of <a class="font-semibold text-[var(--color-accent)]" href="/#offer">desigrs.cloud</a>.
+      </p>
+    </article>
+  </main>
+  <Footer disclaimer={SITE.description} />
+</BaseLayout>

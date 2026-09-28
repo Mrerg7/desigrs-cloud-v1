@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Nav from '../../../components/Nav.astro';
+import Footer from '../../../components/Footer.astro';
+import { SITE } from '../../../config/site';
+
+const title = `.cloud TLD Market Trends for Design Platforms | ${SITE.brand}`;
+const description =
+  'Market trends driving .cloud domain demand among design systems, collaborative creative tools, and AI design infrastructure companies.';
+---
+
+<BaseLayout title={title} description={description} type="article" publishedTime="2026-09-14" modifiedTime="2026-09-28">
+  <Nav variant="solid" />
+  <main id="main" class="px-5 pb-20 pt-10 sm:px-6">
+    <article class="prose-page mx-auto max-w-3xl">
+      <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Market trends</p>
+      <h1 class="section-title mt-3 text-[var(--color-ink)]">.cloud TLD market trends for design platforms</h1>
+      <p class="mt-4 font-serif text-lg text-[var(--color-ink-soft)]/80">
+        Design tooling has become cloud infrastructure. Domain choice is catching up.
+      </p>
+
+      <h2>Design systems as hosted products</h2>
+      <p>
+        Tokens, components, and documentation are shipped like APIs. A .cloud identity signals that architecture to buyers, partners, and hiring candidates.
+      </p>
+
+      <h2>AI design pipelines need durable homes</h2>
+      <p>
+        Prompt libraries, evaluation harnesses, and generative component services benefit from names that communicate cloud delivery — not just “design agency.”
+      </p>
+
+      <h2>Enterprise buyers prefer clarity</h2>
+      <p>
+        Procurement and security reviews reward clear product names. Short .cloud domains reduce ambiguity in contracts, SSO, and vendor lists.
+      </p>
+
+      <p class="mt-10">
+        Explore the featured listing: <a class="font-semibold text-[var(--color-accent)]" href="/">desigrs.cloud for sale</a>.
+      </p>
+    </article>
+  </main>
+  <Footer disclaimer={SITE.description} />
+</BaseLayout>

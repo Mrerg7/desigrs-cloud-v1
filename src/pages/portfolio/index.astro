@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import PortfolioSection from '../../components/PortfolioSection.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE } from '../../config/site';
+
+const title = `Buy Premium Domains | Domain Marketplace | ${SITE.brand}`;
+const description =
+  'Browse premium .cloud and design-adjacent domains for sale. Filter by price, TLD, length, and category — brandable, business, crypto, and geo names.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav variant="solid" />
+  <main id="main" class="">
+    <PortfolioSection showFilters={true} />
+    <section class="px-5 pb-20 sm:px-6">
+      <div class="mx-auto max-w-6xl rounded-2xl border border-[var(--color-line)] bg-[var(--color-surface)] p-8">
+        <h2 class="font-display text-2xl tracking-tight text-[var(--color-ink)]">Looking for a specific name?</h2>
+        <p class="mt-3 max-w-2xl text-[var(--color-ink-soft)]/75">
+          Contact the acquisition agent for off-market inventory, expired domain sourcing, and investment-grade brandables.
+        </p>
+        <a href={`mailto:${SITE.email}`} class="btn-primary mt-6" data-track="portfolio_contact">Contact Agent</a>
+      </div>
+    </section>
+  </main>
+  <Footer disclaimer="Portfolio listings beyond desigrs.cloud are illustrative inquiry paths and may require confirmation of current availability before escrow." />
+</BaseLayout>

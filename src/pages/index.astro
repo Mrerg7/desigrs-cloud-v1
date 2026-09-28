@@ -3,10 +3,16 @@ import { getEntry } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Nav from '../components/Nav.astro';
 import Hero from '../components/Hero.astro';
+import TrustBar from '../components/TrustBar.astro';
 import WhySection from '../components/WhySection.astro';
 import TrendsSection from '../components/TrendsSection.astro';
 import SeoValueSection from '../components/SeoValueSection.astro';
+import SocialProof from '../components/SocialProof.astro';
+import PortfolioSection from '../components/PortfolioSection.astro';
+import OfferSection from '../components/OfferSection.astro';
+import FaqSection from '../components/FaqSection.astro';
 import Footer from '../components/Footer.astro';
+import ExitIntent from '../components/ExitIntent.astro';
 import { SITE } from '../config/site';
 
 const site = await getEntry('site', 'default');
@@ -18,15 +24,21 @@ const data = site.data;
 
 <BaseLayout title={SITE.title} description={SITE.description}>
   <Nav />
-  <main>
+  <main id="main">
     <Hero
       tagline={data.tagline}
       heroSupport={data.heroSupport}
       trustPoints={data.trustPoints}
     />
+    <TrustBar />
     <WhySection items={data.valueProps} />
+    <SocialProof />
     <TrendsSection items={data.trends} />
     <SeoValueSection items={data.seoPoints} />
+    <PortfolioSection compact={true} />
+    <OfferSection />
+    <FaqSection />
   </main>
   <Footer disclaimer={data.disclaimer} />
+  <ExitIntent />
 </BaseLayout>

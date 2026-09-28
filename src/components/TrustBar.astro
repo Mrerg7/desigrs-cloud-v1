@@ -1,0 +1,38 @@
+---
+const badges = [
+  {
+    title: 'Escrow-protected',
+    body: 'Funds held until domain transfer completes',
+  },
+  {
+    title: 'HTTPS & SSL',
+    body: 'Served securely on Cloudflare edge',
+  },
+  {
+    title: 'Guaranteed transfer',
+    body: 'Registrar push with documented handover',
+  },
+  {
+    title: '24h response',
+    body: 'Acquisition inquiries answered same day',
+  },
+];
+---
+
+<section class="trust-bar relative z-10 border-y border-[var(--color-line)] bg-[var(--color-surface)]" aria-label="Trust signals">
+  <div class="mx-auto grid max-w-6xl gap-6 px-5 py-8 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+    {badges.map((badge) => (
+      <div class="flex min-h-12 items-start gap-3">
+        <span class="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent)]/15 text-[var(--color-accent)]" aria-hidden="true">
+          <svg viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4">
+            <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd" />
+          </svg>
+        </span>
+        <div>
+          <p class="font-display text-sm tracking-tight text-[var(--color-ink)]">{badge.title}</p>
+          <p class="mt-1 text-sm leading-relaxed text-[var(--color-ink-soft)]/70">{badge.body}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

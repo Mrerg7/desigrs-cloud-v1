@@ -1,12 +1,20 @@
 ---
 import '../styles/global.css';
-import { SITE, OG_IMAGE, ACQUISITION_MAILTO } from '../config/site';
+import {
+  SITE,
+  OG_IMAGE,
+  BUY_NOW_MAILTO,
+  FAQ,
+} from '../config/site';
 
 interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
   noindex?: boolean;
+  type?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
 }
 
 const {
@@ -14,6 +22,9 @@ const {
   description = SITE.description,
   ogImage = OG_IMAGE,
   noindex = false,
+  type = 'website',
+  publishedTime = SITE.publishedDate,
+  modifiedTime = SITE.modifiedDate,
 } = Astro.props;
 
 const pathname = Astro.url.pathname.endsWith('/')
@@ -29,18 +40,24 @@ const structuredData = {
       '@id': `${SITE.url}/#website`,
       url: SITE.url,
       name: SITE.name,
-      description,
+      description: SITE.description,
       inLanguage: 'en-US',
+      publisher: { '@id': `${SITE.url}/#organization` },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: `${SITE.url}/portfolio/?q={search_term_string}`,
+        'query-input': 'required name=search_term_string',
+      },
     },
     {
       '@type': 'WebPage',
-      '@id': `${SITE.url}/#webpage`,
-      url: SITE.url,
+      '@id': `${canonicalURL}#webpage`,
+      url: canonicalURL,
       name: title,
       description,
       isPartOf: { '@id': `${SITE.url}/#website` },
-      datePublished: SITE.publishedDate,
-      dateModified: SITE.publishedDate,
+      datePublished: publishedTime,
+      dateModified: modifiedTime,
       inLanguage: 'en-US',
       primaryImageOfPage: {
         '@type': 'ImageObject',
@@ -52,25 +69,27 @@ const structuredData = {
       '@id': `${SITE.url}/#product`,
       name: 'desigrs.cloud Premium Domain Name',
       description:
-        'The premium domain for cloud-native design platforms, collaborative design systems, and AI-powered creative infrastructure. Available for acquisition.',
+        'Premium .cloud domain for cloud-native design platforms, collaborative design systems, and AI creative infrastructure. Available for acquisition at $7,500 USD.',
       url: SITE.url,
       image: ogImage,
+      sku: 'desigrs-cloud',
+      mpn: 'desigrs.cloud',
       category: 'Premium Domain Name',
       brand: {
         '@type': 'Brand',
-        name: SITE.name,
+        name: SITE.brand,
       },
       offers: {
         '@type': 'Offer',
-        url: ACQUISITION_MAILTO,
+        url: BUY_NOW_MAILTO,
         price: String(SITE.askingPrice),
         priceCurrency: 'USD',
         availability: 'https://schema.org/InStock',
+        itemCondition: 'https://schema.org/NewCondition',
         businessFunction: 'https://schema.org/Sell',
+        priceValidUntil: '2027-09-28',
         seller: {
-          '@type': 'Organization',
-          name: SITE.name,
-          email: SITE.email,
+          '@id': `${SITE.url}/#organization`,
         },
         shippingDetails: {
           '@type': 'OfferShippingDetails',
@@ -84,13 +103,13 @@ const structuredData = {
             handlingTime: {
               '@type': 'QuantitativeValue',
               minValue: 0,
-              maxValue: 1,
+              maxValue: 2,
               unitCode: 'DAY',
             },
             transitTime: {
               '@type': 'QuantitativeValue',
               minValue: 0,
-              maxValue: 0,
+              maxValue: 1,
               unitCode: 'DAY',
             },
           },
@@ -110,20 +129,41 @@ const structuredData = {
     {
       '@type': 'Organization',
       '@id': `${SITE.url}/#organization`,
-      name: SITE.name,
+      name: SITE.brand,
+      alternateName: SITE.name,
       url: SITE.url,
       email: SITE.email,
+      logo: `${SITE.url}/favicon.svg`,
+      contactPoint: {
+        '@type': 'ContactPoint',
+        contactType: 'sales',
+        email: SITE.email,
+        availableLanguage: ['English'],
+      },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${SITE.url}/#faq`,
+      mainEntity: FAQ.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
     },
   ],
 };
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
-    <meta name="theme-color" content="#0f0a1a" />
+    <meta name="theme-color" content="#0f0a1a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8f6fc" media="(prefers-color-scheme: light)" />
     <meta name="format-detection" content="telephone=no" />
     <meta name="generator" content={Astro.generator} />
 
@@ -131,19 +171,19 @@ const structuredData = {
     <meta name="description" content={description} />
     <meta
       name="robots"
-      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'}
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1'}
     />
-    <meta
-      name="keywords"
-      content="desigrs.cloud, design domain for sale, cloud design, design systems, collaborative design, AI design, premium domain, design platforms"
-    />
+    <meta name="keywords" content={SITE.keywords} />
+    <meta name="author" content={SITE.brand} />
     <link rel="canonical" href={canonicalURL} />
+    <link rel="alternate" hreflang="en" href={canonicalURL} />
+    <link rel="alternate" hreflang="x-default" href={canonicalURL} />
 
     {SITE.googleSiteVerification && (
       <meta name="google-site-verification" content={SITE.googleSiteVerification} />
     )}
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
     <meta property="og:site_name" content={SITE.name} />
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
@@ -152,23 +192,24 @@ const structuredData = {
     <meta property="og:image:secure_url" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="desigrs.cloud — Cloud-Native Design Infrastructure"
-    />
+    <meta property="og:image:alt" content={`${SITE.name} — Premium Domain for Sale`} />
     <meta property="og:locale" content={SITE.locale} />
+    {type === 'article' && publishedTime && (
+      <meta property="article:published_time" content={publishedTime} />
+    )}
+    {type === 'article' && modifiedTime && (
+      <meta property="article:modified_time" content={modifiedTime} />
+    )}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta
-      name="twitter:image:alt"
-      content="desigrs.cloud — Cloud-Native Design Infrastructure"
-    />
+    <meta name="twitter:image:alt" content={`${SITE.name} — Premium Domain for Sale`} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -176,9 +217,40 @@ const structuredData = {
       rel="stylesheet"
     />
 
+    <script is:inline>
+      (function () {
+        try {
+          var stored = localStorage.getItem('desigrs-theme');
+          var theme = stored === 'light' || stored === 'dark'
+            ? stored
+            : (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.querySelector('meta[name="theme-color"]:not([media])');
+          if (!meta) {
+            meta = document.createElement('meta');
+            meta.setAttribute('name', 'theme-color');
+            document.head.appendChild(meta);
+          }
+          meta.setAttribute('content', theme === 'light' ? '#f8f6fc' : '#0f0a1a');
+        } catch (e) {}
+      })();
+    </script>
+
     <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+    <!-- Analytics: set PUBLIC_GA_ID or replace with your pixel -->
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      window.desigrsTrack = function (event, payload) {
+        window.dataLayer.push({ event: event, ...(payload || {}) });
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', event, payload || {});
+        }
+      };
+    </script>
   </head>
   <body class="atmosphere min-h-dvh overflow-x-hidden antialiased">
+    <a href="#main" class="skip-link">Skip to content</a>
     <slot />
   </body>
 </html>

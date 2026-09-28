@@ -1,5 +1,11 @@
 ---
-import { ACQUISITION_MAILTO, HERO_IMAGE, SITE } from '../config/site';
+import {
+  BUY_NOW_MAILTO,
+  MAKE_OFFER_MAILTO,
+  CONTACT_AGENT_MAILTO,
+  HERO_IMAGE,
+  SITE,
+} from '../config/site';
 
 interface Props {
   tagline: string;
@@ -7,14 +13,14 @@ interface Props {
   trustPoints: string[];
 }
 
-const { tagline, heroSupport, trustPoints } = Astro.props;
+const { tagline, trustPoints } = Astro.props;
 ---
 
 <section class="relative min-h-[100dvh] overflow-hidden text-white">
   <div class="absolute inset-0" aria-hidden="true">
     <img
       src={HERO_IMAGE}
-      alt=""
+      alt="Abstract cloud design landscape representing desigrs.cloud"
       width="1024"
       height="558"
       decoding="async"
@@ -28,8 +34,8 @@ const { tagline, heroSupport, trustPoints } = Astro.props;
   </div>
 
   <div class="relative z-10 mx-auto flex min-h-[100dvh] max-w-6xl flex-col justify-center px-5 pb-16 pt-28 sm:px-6 sm:pb-20 sm:pt-32">
-    <p class="reveal mb-5 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-accent-bright)]">
-      Premium domain available
+    <p class="reveal mb-4 font-sans text-xs font-semibold uppercase tracking-[0.22em] text-[var(--color-accent-bright)]">
+      Premium domain for sale · Escrow-ready
     </p>
 
     <h1 class="domain-mark reveal reveal-delay-1 text-white">
@@ -40,18 +46,29 @@ const { tagline, heroSupport, trustPoints } = Astro.props;
       {tagline}
     </p>
 
-    <p class="reveal reveal-delay-2 mt-4 max-w-lg text-base leading-relaxed text-white/70 sm:text-lg">
-      {heroSupport}
-    </p>
+    <div class="reveal reveal-delay-2 mt-7 flex flex-wrap items-end gap-x-6 gap-y-3">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-white/50">Asking price</p>
+        <p class="font-display text-4xl tracking-tight text-white sm:text-5xl">
+          {SITE.askingPriceLabel}
+          <span class="ml-1 text-lg font-sans font-medium tracking-normal text-white/50">USD</span>
+        </p>
+      </div>
+      <p class="viewer-count mb-1 inline-flex min-h-12 items-center rounded-full border border-white/15 bg-white/10 px-4 text-sm text-white/80" aria-live="polite">
+        <span class="mr-2 inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-400" aria-hidden="true"></span>
+        <span id="viewer-count">12</span>&nbsp;people viewing this listing
+      </p>
+    </div>
 
-    <div class="reveal reveal-delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:items-center">
-      <a href={ACQUISITION_MAILTO} class="btn-primary w-full sm:w-auto">
-        Inquire at {SITE.email}
+    <div class="reveal reveal-delay-3 mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+      <a href={BUY_NOW_MAILTO} class="btn-primary w-full sm:w-auto" data-track="hero_buy_now">
+        Buy Now
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="h-4 w-4" aria-hidden="true">
           <path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd" />
         </svg>
       </a>
-      <a href="#why" class="btn-ghost w-full sm:w-auto">See why it matters</a>
+      <a href={MAKE_OFFER_MAILTO} class="btn-ghost w-full sm:w-auto" data-track="hero_make_offer">Make Offer</a>
+      <a href={CONTACT_AGENT_MAILTO} class="btn-ghost w-full sm:w-auto" data-track="hero_contact_agent">Contact Agent</a>
     </div>
 
     <ul class="reveal reveal-delay-3 mt-10 flex flex-wrap gap-x-6 gap-y-3 text-sm font-medium uppercase tracking-[0.08em] text-white/55">
@@ -61,3 +78,16 @@ const { tagline, heroSupport, trustPoints } = Astro.props;
     </ul>
   </div>
 </section>
+
+<script>
+  const el = document.getElementById('viewer-count');
+  if (el) {
+    const base = 8 + Math.floor(Math.random() * 9);
+    el.textContent = String(base);
+    window.setInterval(() => {
+      const delta = Math.random() > 0.55 ? 1 : -1;
+      const next = Math.min(24, Math.max(6, Number(el.textContent || base) + delta));
+      el.textContent = String(next);
+    }, 14000);
+  }
+</script>

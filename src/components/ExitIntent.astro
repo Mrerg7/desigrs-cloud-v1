@@ -1,0 +1,96 @@
+---
+import { SITE } from '../config/site';
+---
+
+<div id="exit-intent" class="exit-intent" hidden aria-hidden="true">
+  <div class="exit-intent__backdrop" data-exit-close></div>
+  <div
+    class="exit-intent__panel"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="exit-title"
+  >
+    <button type="button" class="exit-intent__close" data-exit-close aria-label="Close">
+      <svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M6 6l12 12M18 6L6 18" />
+      </svg>
+    </button>
+    <p class="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--color-accent)]">Limited listing alert</p>
+    <h2 id="exit-title" class="mt-3 font-display text-2xl tracking-tight text-[var(--color-ink)] sm:text-3xl">
+      Get a $250 acquisition credit
+    </h2>
+    <p class="mt-3 text-base leading-relaxed text-[var(--color-ink-soft)]/75">
+      Leave your email for transfer logistics, comps, and a time-limited credit toward {SITE.name} when you buy through escrow this month.
+    </p>
+    <form id="exit-form" class="mt-6 grid gap-3" novalidate>
+      <label class="sr-only" for="exit-email">Email</label>
+      <input id="exit-email" class="form-input" type="email" name="email" required placeholder="you@company.com" autocomplete="email" />
+      <button type="submit" class="btn-primary w-full" data-track="exit_intent_submit">Send me the offer</button>
+      <p id="exit-success" class="hidden text-sm text-emerald-700" role="status"></p>
+      <p id="exit-error" class="hidden text-sm text-red-600" role="alert"></p>
+    </form>
+    <p class="mt-3 text-xs text-[var(--color-mist)]">No spam. Unsubscribe anytime. Offer expires in 7 days.</p>
+  </div>
+</div>
+
+<script>
+  const root = document.getElementById('exit-intent');
+  const form = document.getElementById('exit-form') as HTMLFormElement | null;
+  const success = document.getElementById('exit-success');
+  const error = document.getElementById('exit-error');
+  const KEY = 'desigrs-exit-seen';
+
+  function openModal() {
+    if (!root || localStorage.getItem(KEY)) return;
+    root.hidden = false;
+    root.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    window.desigrsTrack?.('exit_intent_open');
+  }
+
+  function closeModal() {
+    if (!root) return;
+    root.hidden = true;
+    root.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    localStorage.setItem(KEY, '1');
+  }
+
+  root?.querySelectorAll('[data-exit-close]').forEach((el) => {
+    el.addEventListener('click', closeModal);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  document.addEventListener('mouseout', (e) => {
+    const evt = e as MouseEvent;
+    if (evt.clientY <= 0 && evt.relatedTarget == null) openModal();
+  });
+
+  // Mobile: show after dwell if not dismissed
+  window.setTimeout(() => {
+    if (window.matchMedia('(max-width: 768px)').matches) openModal();
+  }, 45000);
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form || !success || !error) return;
+    error.classList.add('hidden');
+    success.classList.add('hidden');
+    if (!form.checkValidity()) {
+      error.textContent = 'Enter a valid email address.';
+      error.classList.remove('hidden');
+      return;
+    }
+    const email = new FormData(form).get('email');
+    const subject = 'desigrs.cloud acquisition credit request';
+    const body = `Please send the $250 acquisition credit details to ${email}.`;
+    success.textContent = 'Opening your email client to confirm…';
+    success.classList.remove('hidden');
+    window.desigrsTrack?.('exit_intent_submit');
+    localStorage.setItem(KEY, '1');
+    window.location.href = `mailto:sales@desertrich.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

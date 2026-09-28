@@ -1,0 +1,60 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import { SITE } from '../../config/site';
+
+const posts = [
+  {
+    slug: 'domain-valuation-guide',
+    title: 'Premium Domain Valuation Guide for Brandable Names',
+    excerpt: 'How buyers and investors price exact-match, brandable, and category-defining domains in design and cloud markets.',
+    date: '2026-09-21',
+  },
+  {
+    slug: 'cloud-tld-market-trends',
+    title: '.cloud TLD Market Trends for Design Platforms',
+    excerpt: 'Why cloud-native design tools are adopting .cloud identities — and what that means for acquisition pricing.',
+    date: '2026-09-14',
+  },
+  {
+    slug: 'escrow-domain-transfer-checklist',
+    title: 'Escrow Domain Transfer Checklist for First-Time Buyers',
+    excerpt: 'A practical checklist covering escrow setup, registrar push, DNS cutover, and post-transfer verification.',
+    date: '2026-09-07',
+  },
+];
+
+const title = `Domain Guides & Market Trends | ${SITE.brand}`;
+const description =
+  'Weekly insights on premium domain valuation, .cloud market trends, escrow transfers, and success stories for design-platform acquisitions.';
+---
+
+<BaseLayout title={title} description={description}>
+  <Nav variant="solid" />
+  <main id="main" class="px-5 pb-20 pt-10 sm:px-6">
+    <div class="mx-auto max-w-6xl">
+      <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[var(--color-accent)]">Content marketing</p>
+      <h1 class="section-title text-[var(--color-ink)]">Guides for buyers of premium domains</h1>
+      <p class="mt-4 max-w-2xl font-serif text-lg leading-relaxed text-[var(--color-ink-soft)]/80">
+        Domain valuation frameworks, .cloud market trends, and escrow transfer playbooks — updated weekly.
+      </p>
+
+      <ul class="mt-12 grid gap-6 md:grid-cols-3">
+        {posts.map((post) => (
+          <li class="border border-[var(--color-line)] bg-[var(--color-surface)] p-6">
+            <p class="text-xs uppercase tracking-[0.14em] text-[var(--color-mist)]">{post.date}</p>
+            <h2 class="mt-3 font-display text-xl tracking-tight text-[var(--color-ink)]">
+              <a href={`/blog/${post.slug}/`} class="hover:text-[var(--color-accent)]">{post.title}</a>
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-[var(--color-ink-soft)]/75">{post.excerpt}</p>
+            <a href={`/blog/${post.slug}/`} class="mt-5 inline-flex min-h-12 items-center text-sm font-semibold text-[var(--color-accent)]">
+              Read guide →
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </main>
+  <Footer disclaimer={SITE.description} />
+</BaseLayout>

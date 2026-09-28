@@ -9,10 +9,38 @@
   --color-ink-soft: #2a1f3d;
   --color-paper: #f8f6fc;
   --color-paper-deep: #efeaf7;
+  --color-surface: rgba(255, 255, 255, 0.55);
   --color-accent: #7c3aed;
   --color-accent-bright: #a78bfa;
   --color-accent-deep: #5b21b6;
   --color-mist: #9b8bb8;
+  --color-line: rgba(15, 10, 26, 0.12);
+}
+
+:root,
+html[data-theme="dark"] {
+  --color-ink: #f4f0fb;
+  --color-ink-soft: #d7cfee;
+  --color-paper: #100b1c;
+  --color-paper-deep: #0a0612;
+  --color-surface: rgba(255, 255, 255, 0.04);
+  --color-accent: #a78bfa;
+  --color-accent-bright: #c4b5fd;
+  --color-accent-deep: #7c3aed;
+  --color-mist: #9b8bb8;
+  --color-line: rgba(255, 255, 255, 0.12);
+}
+
+html[data-theme="light"] {
+  --color-ink: #0f0a1a;
+  --color-ink-soft: #2a1f3d;
+  --color-paper: #f8f6fc;
+  --color-paper-deep: #efeaf7;
+  --color-surface: rgba(255, 255, 255, 0.72);
+  --color-accent: #7c3aed;
+  --color-accent-bright: #8b5cf6;
+  --color-accent-deep: #5b21b6;
+  --color-mist: #7c6f96;
   --color-line: rgba(15, 10, 26, 0.12);
 }
 
@@ -48,10 +76,18 @@
     touch-action: manipulation;
   }
 
-  a:not([class*="btn"]):not([class*="block"]):not([class*="flex"]) {
-    min-height: 44px;
+  a:not([class*="btn"]):not([class*="block"]):not([class*="flex"]):not([class*="grid"]) {
+    min-height: 48px;
     display: inline-flex;
     align-items: center;
+  }
+
+  summary {
+    list-style: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 
   @media (max-width: 639px) {
@@ -59,12 +95,6 @@
       font-size: 16px;
       -webkit-hyphens: auto;
       hyphens: auto;
-    }
-
-    p,
-    li,
-    a {
-      font-size: max(12px, 1em);
     }
   }
 
@@ -75,6 +105,22 @@
 }
 
 @layer components {
+  .skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -100%;
+    z-index: 100;
+    border-radius: 0.75rem;
+    background: var(--color-accent);
+    color: white;
+    padding: 0.75rem 1rem;
+    min-height: 48px;
+  }
+
+  .skip-link:focus {
+    top: 1rem;
+  }
+
   .font-display {
     font-family: var(--font-display);
     font-weight: 600;
@@ -155,43 +201,41 @@
     animation: drift-b 18s ease-in-out infinite alternate;
   }
 
-  .btn-primary {
+  .btn-primary,
+  .btn-ghost,
+  .btn-secondary {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.65rem;
-    min-height: 44px;
+    min-height: 48px;
     padding: 0.95rem 1.65rem;
     border-radius: 9999px;
-    background: var(--color-accent);
-    color: white;
     font-weight: 700;
     font-size: 1rem;
     letter-spacing: -0.01em;
-    transition: background 180ms ease, transform 180ms ease;
+    transition: background 180ms ease, transform 180ms ease, border-color 180ms ease, color 180ms ease;
+  }
+
+  .btn-primary {
+    background: var(--color-accent);
+    color: white;
   }
 
   .btn-primary:hover {
     background: var(--color-accent-deep);
   }
 
-  .btn-primary:active {
+  .btn-primary:active,
+  .btn-ghost:active,
+  .btn-secondary:active {
     transform: scale(0.985);
   }
 
   .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    min-height: 44px;
-    padding: 0.95rem 1.45rem;
-    border-radius: 9999px;
     border: 1px solid rgba(255, 255, 255, 0.35);
     color: white;
     font-weight: 600;
-    font-size: 1rem;
-    transition: background 180ms ease, border-color 180ms ease;
   }
 
   .btn-ghost:hover {
@@ -199,11 +243,118 @@
     border-color: rgba(255, 255, 255, 0.55);
   }
 
+  .btn-secondary {
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    color: var(--color-ink);
+    font-weight: 600;
+  }
+
+  .btn-secondary:hover {
+    border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+    background: color-mix(in srgb, var(--color-accent) 10%, transparent);
+  }
+
+  .form-input {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 0.9rem;
+    border: 1px solid var(--color-line);
+    background: color-mix(in srgb, var(--color-paper) 80%, white);
+    color: var(--color-ink);
+    padding: 0.75rem 1rem;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 160ms ease, box-shadow 160ms ease;
+  }
+
+  .form-input:focus {
+    border-color: color-mix(in srgb, var(--color-accent) 55%, transparent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  }
+
+  html[data-theme="dark"] .form-input {
+    background: rgba(255, 255, 255, 0.04);
+  }
+
   .atmosphere {
     background:
       radial-gradient(ellipse 80% 55% at 15% 10%, rgba(124, 58, 237, 0.12), transparent 55%),
       radial-gradient(ellipse 70% 50% at 90% 0%, rgba(42, 31, 61, 0.1), transparent 50%),
-      linear-gradient(180deg, #faf8ff 0%, var(--color-paper) 45%, var(--color-paper-deep) 100%);
+      linear-gradient(180deg, var(--color-paper) 0%, var(--color-paper) 45%, var(--color-paper-deep) 100%);
+  }
+
+  html[data-theme="light"] .theme-icon-sun {
+    display: none;
+  }
+
+  html[data-theme="dark"] .theme-icon-moon {
+    display: none;
+  }
+
+  .exit-intent {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: grid;
+    place-items: center;
+    padding: 1rem;
+  }
+
+  .exit-intent[hidden] {
+    display: none !important;
+  }
+
+  .exit-intent__backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 5, 16, 0.72);
+    backdrop-filter: blur(4px);
+  }
+
+  .exit-intent__panel {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 28rem);
+    border-radius: 1.5rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper);
+    padding: 1.75rem;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+    animation: rise-in 400ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .exit-intent__close {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+    display: inline-flex;
+    height: 48px;
+    width: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.85rem;
+    color: var(--color-ink-soft);
+  }
+
+  .prose-page h2 {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .prose-page p,
+  .prose-page li {
+    color: color-mix(in srgb, var(--color-ink-soft) 85%, transparent);
+    line-height: 1.7;
+  }
+
+  .prose-page ul {
+    margin: 0.75rem 0 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
   }
 
   .reveal {
@@ -262,7 +413,8 @@
   .reveal-delay-2,
   .reveal-delay-3,
   .hero-glow-a,
-  .hero-glow-b {
+  .hero-glow-b,
+  .exit-intent__panel {
     animation: none;
   }
 }
