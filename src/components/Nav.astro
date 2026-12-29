@@ -1,6 +1,5 @@
 ---
 import {
-  BUY_NOW_MAILTO,
   MAKE_OFFER_MAILTO,
   CONTACT_AGENT_MAILTO,
   SITE,
@@ -72,8 +71,8 @@ const mobileLink = isSolid
         </svg>
       </button>
 
-      <a href={BUY_NOW_MAILTO} class="btn-primary hidden min-h-12 px-5 text-sm sm:inline-flex" data-track="nav_buy_now">
-        Buy Now
+      <a href={MAKE_OFFER_MAILTO} class="btn-primary hidden min-h-12 px-5 text-sm sm:inline-flex" data-track="nav_make_offer">
+        Make an Offer
       </a>
 
       <button
@@ -105,8 +104,7 @@ const mobileLink = isSolid
         </a>
       ))}
       <div class="mt-3 grid gap-2 border-t border-[var(--color-line)] pt-3">
-        <a href={BUY_NOW_MAILTO} class="btn-primary w-full" data-track="mobile_buy_now">Buy Now — {SITE.askingPriceLabel}</a>
-        <a href={MAKE_OFFER_MAILTO} class={`w-full ${isSolid ? 'btn-secondary' : 'btn-ghost'}`} data-track="mobile_make_offer">Make Offer</a>
+        <a href={MAKE_OFFER_MAILTO} class="btn-primary w-full" data-track="mobile_offer">Make an Offer</a>
         <a href={CONTACT_AGENT_MAILTO} class={`w-full ${isSolid ? 'btn-secondary' : 'btn-ghost'}`} data-track="mobile_contact">Contact Agent</a>
       </div>
     </div>

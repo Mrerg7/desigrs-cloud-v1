@@ -21,7 +21,7 @@ const domains = PORTFOLIO;
           Browse premium design & cloud inventory.
         </h2>
         <p class="mt-4 font-serif text-lg leading-relaxed text-[var(--color-ink-soft)]/80">
-          Filter by category, TLD, price, and length. Featured listing: desigrs.cloud.
+          Filter by category, TLD, and length. Featured listing: desigrs.cloud.
         </p>
       </div>
       {!compact && (
@@ -32,7 +32,7 @@ const domains = PORTFOLIO;
     </div>
 
     {showFilters && (
-      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-5" id="portfolio-filters">
+      <div class="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="portfolio-filters">
         <label class="grid gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-mist)]">
           Search
           <input id="filter-q" class="form-input" type="search" placeholder="Keyword…" aria-label="Search domains" />
@@ -53,16 +53,6 @@ const domains = PORTFOLIO;
             <option value="all">All</option>
             <option value=".cloud">.cloud</option>
             <option value=".design">.design</option>
-          </select>
-        </label>
-        <label class="grid gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-mist)]">
-          Max price
-          <select id="filter-price" class="form-input" aria-label="Filter by max price">
-            <option value="all">Any</option>
-            <option value="3000">≤ $3,000</option>
-            <option value="5000">≤ $5,000</option>
-            <option value="8000">≤ $8,000</option>
-            <option value="15000">≤ $15,000</option>
           </select>
         </label>
         <label class="grid gap-1 text-xs font-semibold uppercase tracking-[0.12em] text-[var(--color-mist)]">
@@ -88,7 +78,6 @@ const domains = PORTFOLIO;
           data-name={domain.name}
           data-category={domain.category}
           data-tld={domain.tld}
-          data-price={domain.price}
           data-length={domain.length}
           data-keywords={domain.keywords.join(' ')}
         >
@@ -105,7 +94,7 @@ const domains = PORTFOLIO;
               </span>
             )}
           </div>
-          <p class="mt-5 font-display text-2xl tracking-tight text-[var(--color-ink)]">{domain.priceLabel}</p>
+          <p class="mt-5 font-display text-lg tracking-tight text-[var(--color-ink)]">Serious offers considered</p>
           <a
             href={domain.href}
             class="btn-secondary mt-5 w-full"
@@ -124,7 +113,6 @@ const domains = PORTFOLIO;
     const q = document.getElementById('filter-q') as HTMLInputElement | null;
     const category = document.getElementById('filter-category') as HTMLSelectElement | null;
     const tld = document.getElementById('filter-tld') as HTMLSelectElement | null;
-    const price = document.getElementById('filter-price') as HTMLSelectElement | null;
     const length = document.getElementById('filter-length') as HTMLSelectElement | null;
     const items = Array.from(document.querySelectorAll<HTMLElement>('.portfolio-item'));
     const empty = document.getElementById('portfolio-empty');
@@ -133,7 +121,6 @@ const domains = PORTFOLIO;
       const query = (q?.value || '').trim().toLowerCase();
       const cat = category?.value || 'all';
       const tldVal = tld?.value || 'all';
-      const maxPrice = price?.value === 'all' ? Infinity : Number(price?.value || Infinity);
       const maxLen = length?.value === 'all' ? Infinity : Number(length?.value || Infinity);
       let visible = 0;
 
@@ -142,9 +129,8 @@ const domains = PORTFOLIO;
         const matchQ = !query || hay.includes(query);
         const matchCat = cat === 'all' || item.dataset.category === cat;
         const matchTld = tldVal === 'all' || item.dataset.tld === tldVal;
-        const matchPrice = Number(item.dataset.price || 0) <= maxPrice;
         const matchLen = Number(item.dataset.length || 0) <= maxLen;
-        const show = matchQ && matchCat && matchTld && matchPrice && matchLen;
+        const show = matchQ && matchCat && matchTld && matchLen;
         item.hidden = !show;
         if (show) visible += 1;
       });
@@ -152,7 +138,7 @@ const domains = PORTFOLIO;
       if (empty) empty.classList.toggle('hidden', visible > 0);
     }
 
-    [q, category, tld, price, length].forEach((el) => {
+    [q, category, tld, length].forEach((el) => {
       el?.addEventListener('input', applyFilters);
       el?.addEventListener('change', applyFilters);
     });

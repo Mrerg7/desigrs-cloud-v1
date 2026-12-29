@@ -3,7 +3,7 @@ import '../styles/global.css';
 import {
   SITE,
   OG_IMAGE,
-  BUY_NOW_MAILTO,
+  MAKE_OFFER_MAILTO,
   FAQ,
 } from '../config/site';
 
@@ -65,66 +65,13 @@ const structuredData = {
       },
     },
     {
-      '@type': 'Product',
-      '@id': `${SITE.url}/#product`,
+      '@type': 'Thing',
+      '@id': `${SITE.url}/#domain`,
       name: 'desigrs.cloud Premium Domain Name',
       description:
-        'Premium .cloud domain for cloud-native design platforms, collaborative design systems, and AI creative infrastructure. Available for acquisition at $7,500 USD.',
+        'Premium .cloud domain for cloud-native design platforms, collaborative design systems, and AI creative infrastructure. Available for acquisition. Serious offers considered.',
       url: SITE.url,
       image: ogImage,
-      sku: 'desigrs-cloud',
-      mpn: 'desigrs.cloud',
-      category: 'Premium Domain Name',
-      brand: {
-        '@type': 'Brand',
-        name: SITE.brand,
-      },
-      offers: {
-        '@type': 'Offer',
-        url: BUY_NOW_MAILTO,
-        price: String(SITE.askingPrice),
-        priceCurrency: 'USD',
-        availability: 'https://schema.org/InStock',
-        itemCondition: 'https://schema.org/NewCondition',
-        businessFunction: 'https://schema.org/Sell',
-        priceValidUntil: '2027-09-28',
-        seller: {
-          '@id': `${SITE.url}/#organization`,
-        },
-        shippingDetails: {
-          '@type': 'OfferShippingDetails',
-          shippingRate: {
-            '@type': 'MonetaryAmount',
-            value: '0.00',
-            currency: 'USD',
-          },
-          deliveryTime: {
-            '@type': 'ShippingDeliveryTime',
-            handlingTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 2,
-              unitCode: 'DAY',
-            },
-            transitTime: {
-              '@type': 'QuantitativeValue',
-              minValue: 0,
-              maxValue: 1,
-              unitCode: 'DAY',
-            },
-          },
-          shippingDestination: {
-            '@type': 'DefinedRegion',
-            addressCountry: 'US',
-          },
-        },
-        hasMerchantReturnPolicy: {
-          '@type': 'MerchantReturnPolicy',
-          returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
-          applicableCountry: 'US',
-          merchantReturnDays: 0,
-        },
-      },
     },
     {
       '@type': 'Organization',

@@ -12,7 +12,6 @@ import PortfolioSection from '../components/PortfolioSection.astro';
 import OfferSection from '../components/OfferSection.astro';
 import FaqSection from '../components/FaqSection.astro';
 import Footer from '../components/Footer.astro';
-import ExitIntent from '../components/ExitIntent.astro';
 import { SITE } from '../config/site';
 
 const site = await getEntry('site', 'default');
@@ -40,5 +39,4 @@ const data = site.data;
     <FaqSection />
   </main>
   <Footer disclaimer={data.disclaimer} />
-  <ExitIntent />
 </BaseLayout>
